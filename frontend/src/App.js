@@ -5,15 +5,15 @@ import { MainLayout } from './styles/Layouts';
 import Orb from './Components/Orb/Orb';
 import Navigation from './Components/Navigation/Navigation';
 import AuthPage from './Components/Auth/AuthPage';
-import AdminPanel from './Components/Admin/AdminPanel';
+import { AdminPanel } from './Components/Admin/AdminPanelNew';
+import { DarkModeProvider } from './Components/Admin/utils/DarkModeContext';
 import Footer from './Components/Admin/Footer';
 import UserFooter from './Components/Dashboard/UserFooter';
 import Dashboard from './Components/Dashboard/Dashboard';
 import Income from './Components/Income/Income';
 import Expenses from './Components/Expenses/Expenses';
 import HomePage from './Components/Home/HomePage';
-import AdminAbout from './Components/About/About';
-import UserAbout from './Components/About/About.jsx';
+import UserAbout from './Components/About/About.js';
 import MonthlyReport from './Components/Report/MonthlyReport';
 import { createAuthorizedClient } from './utils/adminApi';
 import { adminMenuItems, userMenuItems } from './utils/menuItems';
@@ -229,35 +229,20 @@ function App() {
       return null;
     }
 
-    if (user.portal !== 'admin') {
-      switch (active) {
-        case 1:
-          return <Dashboard pageTitle="Dashboard" onNavigate={setActive} />;
-        case 2:
-          return <Income />;
-        case 3:
-          return <Expenses />;
-        case 4:
-          return <UserAbout currentUser={user.user} />;
-        case 5:
-          return <MonthlyReport />;
-        default:
-          return <Dashboard />;
-      }
+    switch (active) {
+      case 1:
+        return <Dashboard pageTitle="Dashboard" onNavigate={setActive} />;
+      case 2:
+        return <Income />;
+      case 3:
+        return <Expenses />;
+      case 4:
+        return <UserAbout currentUser={user.user} />;
+      case 5:
+        return <MonthlyReport />;
+      default:
+        return <Dashboard />;
     }
-
-    if (active === 5) {
-      return <AdminAbout currentUser={user.user} />;
-    }
-
-    return (
-      <AdminPanel
-        activeTab={active}
-        auth={user}
-        onAuthUpdate={handleAuthUpdate}
-        onLogout={handleSignOut}
-      />
-    );
   };
 
   const orbMemo = useMemo(() => <Orb />, []);
@@ -292,6 +277,19 @@ function App() {
           />
         </AuthShell>
       </PublicAppStyled>
+    );
+  }
+
+  // For admin users, return the new admin panel directly
+  if (user?.token && user.portal === 'admin') {
+    return (
+      <DarkModeProvider>
+        <AdminPanel
+          auth={user}
+          onAuthUpdate={handleAuthUpdate}
+          onLogout={handleSignOut}
+        />
+      </DarkModeProvider>
     );
   }
 

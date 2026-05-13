@@ -61,20 +61,20 @@ const buildSeries = (items, keyBuilder) => {
         .map(([label, value]) => ({ label, value }))
 }
 
-const adminQuery = { role: { $in: adminRoles } }
+const userQuery = {}
 
 const createNotificationFeed = ({ totalUsers, blockedUsers, activeUsers, recentUsers, transactionsCount }) => {
     const notifications = [
         {
             id: 'note-total-users',
             title: 'Admin access snapshot',
-            message: `${totalUsers} admin accounts are in the system right now.`,
+            message: `${totalUsers} user accounts are in the system right now.`,
             tone: 'info',
         },
         {
             id: 'note-active-users',
             title: 'Activity pulse',
-            message: `${activeUsers} admin accounts have been active in the last ${ACTIVE_WINDOW_DAYS} days.`,
+            message: `${activeUsers} user accounts have been active in the last ${ACTIVE_WINDOW_DAYS} days.`,
             tone: 'success',
         },
         {
@@ -89,7 +89,7 @@ const createNotificationFeed = ({ totalUsers, blockedUsers, activeUsers, recentU
         notifications.push({
             id: 'note-blocked-users',
             title: 'Attention needed',
-            message: `${blockedUsers} admin accounts are currently blocked.`,
+            message: `${blockedUsers} user accounts are currently blocked.`,
             tone: 'warning',
         })
     }
@@ -97,8 +97,8 @@ const createNotificationFeed = ({ totalUsers, blockedUsers, activeUsers, recentU
     if (recentUsers.length > 0) {
         notifications.push({
             id: 'note-new-users',
-            title: 'Recent admin activity',
-            message: `${recentUsers.length} admin accounts were created in the last 7 days.`,
+            title: 'Recent user activity',
+            message: `${recentUsers.length} user accounts were created in the last 7 days.`,
             tone: 'info',
         })
     }
@@ -109,7 +109,7 @@ const createNotificationFeed = ({ totalUsers, blockedUsers, activeUsers, recentU
 exports.getOverview = async (req, res) => {
     try {
         const [users, incomes, expenses] = await Promise.all([
-            User.find(adminQuery).sort({ createdAt: -1 }),
+            User.find(userQuery).sort({ createdAt: -1 }),
             Income.find().sort({ createdAt: -1 }),
             Expense.find().sort({ createdAt: -1 }),
         ])
@@ -124,17 +124,19 @@ exports.getOverview = async (req, res) => {
         const transactions = [...incomes, ...expenses].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
         const recentActivity = [
             ...users.slice(0, 5).map((user) => ({
-                id: `admin-${user._id}`,
+                id: `user-${user._id}`,
                 type: 'admin',
-                title: `${user.name} admin account created`,
+                title: `${user.name} account created`,
                 meta: user.email,
                 createdAt: user.createdAt,
             })),
             ...transactions.slice(0, 7).map((item) => ({
                 id: `${item.type}-${item._id}`,
                 type: item.type,
-                title: `${item.title} ${item.type === 'income' ? 'income' : 'expense'} recorded`,
-                meta: `${item.category} • ${item.amount}`,
+                title: item.title,
+                description: item.description,
+                amount: item.amount,
+                category: item.category,
                 createdAt: item.createdAt,
             })),
         ].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).slice(0, 8)
@@ -172,7 +174,7 @@ exports.getUsers = async (req, res) => {
     const search = req.query.search?.trim()
     const status = req.query.status?.trim()
     try {
-        const users = await User.find(adminQuery).sort({ createdAt: -1 })
+        const users = await User.find(userQuery).sort({ createdAt: -1 })
 
         const filteredUsers = users.filter((user) => {
             const matchesSearch = !search || [user.name, user.email].some((value) =>
@@ -190,7 +192,7 @@ exports.getUsers = async (req, res) => {
             })),
         })
     } catch (error) {
-        return res.status(500).json({ message: error.message || 'Unable to load admin accounts.' })
+        return res.status(500).json({ message: error.message || 'Unable to load user accounts.' })
     }
 }
 
@@ -199,10 +201,10 @@ exports.updateUser = async (req, res) => {
     const { name, email, status, phone } = req.body
 
     try {
-        const user = await User.findOne({ _id: id, ...adminQuery })
+        const user = await User.findById(id)
 
         if (!user) {
-            return res.status(404).json({ message: 'Admin account not found.' })
+            return res.status(404).json({ message: 'User account not found.' })
         }
 
         if (name?.trim()) {
@@ -229,7 +231,7 @@ exports.updateUser = async (req, res) => {
         await user.save()
 
         return res.status(200).json({
-            message: 'Admin account updated.',
+            message: 'User account updated.',
             user: formatUser(user),
         })
     } catch (error) {
@@ -242,10 +244,10 @@ exports.updateUserStatus = async (req, res) => {
     const { status } = req.body
 
     try {
-        const user = await User.findOne({ _id: id, ...adminQuery })
+        const user = await User.findById(id)
 
         if (!user) {
-            return res.status(404).json({ message: 'Admin account not found.' })
+            return res.status(404).json({ message: 'User account not found.' })
         }
 
         if (!['active', 'inactive', 'blocked'].includes(status)) {
@@ -261,7 +263,7 @@ exports.updateUserStatus = async (req, res) => {
         await user.save()
 
         return res.status(200).json({
-            message: 'Admin account status updated.',
+            message: 'User account status updated.',
             user: formatUser(user),
         })
     } catch (error) {
@@ -273,10 +275,10 @@ exports.deleteUser = async (req, res) => {
     const { id } = req.params
 
     try {
-        const user = await User.findOne({ _id: id, ...adminQuery })
+        const user = await User.findById(id)
 
         if (!user) {
-            return res.status(404).json({ message: 'Admin account not found.' })
+            return res.status(404).json({ message: 'User account not found.' })
         }
 
         if (String(user._id) === String(req.user._id)) {
@@ -285,7 +287,7 @@ exports.deleteUser = async (req, res) => {
 
         await User.findByIdAndDelete(id)
 
-        return res.status(200).json({ message: 'Admin account deleted successfully.' })
+        return res.status(200).json({ message: 'User account deleted successfully.' })
     } catch (error) {
         return res.status(500).json({ message: error.message || 'Unable to delete admin account.' })
     }
@@ -294,7 +296,7 @@ exports.deleteUser = async (req, res) => {
 exports.getAnalytics = async (req, res) => {
     try {
         const [users, incomes, expenses] = await Promise.all([
-            User.find(adminQuery).sort({ createdAt: 1 }),
+            User.find(userQuery).sort({ createdAt: 1 }),
             Income.find().sort({ createdAt: 1 }),
             Expense.find().sort({ createdAt: 1 }),
         ])
@@ -332,9 +334,36 @@ exports.getAnalytics = async (req, res) => {
     }
 }
 
+exports.getTransactions = async (req, res) => {
+    try {
+        const [incomes, expenses] = await Promise.all([
+            Income.find().sort({ createdAt: -1 }),
+            Expense.find().sort({ createdAt: -1 }),
+        ])
+
+        const transactions = [...incomes, ...expenses]
+            .map((item) => ({
+                id: `${item.type}-${item._id}`,
+                type: item.type || 'expense',
+                amount: item.amount || 0,
+                category: item.category || 'Uncategorized',
+                description: item.description || item.title || 'Transaction',
+                title: item.title || '',
+                userName: 'System',
+                date: item.date || item.createdAt,
+                createdAt: item.createdAt,
+            }))
+            .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+
+        return res.status(200).json({ transactions })
+    } catch (error) {
+        return res.status(500).json({ message: error.message || 'Unable to load transactions.' })
+    }
+}
+
 exports.getActivityFeed = async (req, res) => {
     try {
-        const users = await User.find(adminQuery).sort({ updatedAt: -1 }).limit(20)
+        const users = await User.find(userQuery).sort({ updatedAt: -1 }).limit(20)
         const activity = users.flatMap((user) =>
             (user.activityLogs || []).map((log, index) => ({
                 id: `${user._id}-${index}-${log.createdAt}`,
@@ -355,7 +384,7 @@ exports.getActivityFeed = async (req, res) => {
 exports.getNotifications = async (req, res) => {
     try {
         const [users, incomes, expenses] = await Promise.all([
-            User.find(adminQuery),
+            User.find(userQuery),
             Income.find(),
             Expense.find(),
         ])

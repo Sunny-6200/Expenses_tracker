@@ -1,7 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
 
-/* ── Inline SVG social icons (no extra dep needed) ── */
 const TwitterIcon = () => (
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="18" height="18">
     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.259 5.632zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -53,7 +52,7 @@ const ArrowIcon = () => (
   </svg>
 );
 
-/* ── Component ── */
+
 function UserFooter({ onNavigate, currentUser }) {
   const year = new Date().getFullYear();
 
@@ -75,12 +74,11 @@ function UserFooter({ onNavigate, currentUser }) {
 
   return (
     <FooterStyled aria-label="Site footer">
-      {/* Top glow divider */}
+
       <div className="footer-glow" aria-hidden="true" />
 
       <div className="footer-inner">
 
-        {/* ── Brand column ── */}
         <div className="footer-brand">
           <div className="brand-logo">
             <span className="logo-mark"><WalletIcon /></span>
@@ -106,7 +104,6 @@ function UserFooter({ onNavigate, currentUser }) {
           </div>
         </div>
 
-        {/* ── Quick links ── */}
         <div className="footer-col">
           <h3 className="col-heading">Quick Links</h3>
           <nav aria-label="Footer navigation">
@@ -124,7 +121,6 @@ function UserFooter({ onNavigate, currentUser }) {
           </nav>
         </div>
 
-        {/* ── Features ── */}
         <div className="footer-col">
           <h3 className="col-heading">Features</h3>
           <nav aria-label="Features links">
@@ -134,7 +130,6 @@ function UserFooter({ onNavigate, currentUser }) {
           </nav>
         </div>
 
-        {/* ── Contact ── */}
         <div className="footer-col contact-col">
           <h3 className="col-heading">Contact</h3>
           <div className="contact-item">
@@ -162,8 +157,6 @@ function UserFooter({ onNavigate, currentUser }) {
           </div>
         </div>
       </div>
-
-      {/* ── Bottom bar ── */}
       <div className="footer-bottom">
         <span className="copyright">
           © {year} <strong>Pocket Buddy</strong>. All rights reserved.
@@ -183,7 +176,6 @@ function UserFooter({ onNavigate, currentUser }) {
   );
 }
 
-/* ── Styles ── */
 const FooterStyled = styled.footer`
   position: relative;
   margin-top: 2.5rem;

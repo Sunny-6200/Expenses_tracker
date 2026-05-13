@@ -57,10 +57,10 @@ function Footer({ adminName, onNavigate }) {
 
   const quickLinks = [
     { label: 'Dashboard', id: 1 },
-    { label: 'Admins', id: 2 },
-    { label: 'Analytics', id: 3 },
-    { label: 'Settings', id: 4 },
-    { label: 'About', id: 5 },
+    { label: 'Users', id: 2 },
+    { label: 'Transactions', id: 3 },
+    { label: 'Categories', id: 4 },
+    { label: 'Reports', id: 5 },
   ];
 
   const resources = [
@@ -82,7 +82,7 @@ function Footer({ adminName, onNavigate }) {
             <strong>Pocket Buddy</strong>
           </div>
           <p className="brand-tagline">
-            Manage platform activity, review user records, and keep Pocket Buddy operations clear from one admin workspace.
+            Manage users, review transactions, organize categories, and monitor Pocket Buddy performance from one admin workspace.
           </p>
 
           <div className="social-row" aria-label="Social media links">
@@ -171,14 +171,31 @@ const FooterStyled = styled.footer`
   margin-top: 2.5rem;
   border-radius: 24px;
   overflow: hidden;
-  border: 1px solid var(--color-border-strong);
-  background: var(--gradient-surface);
-  box-shadow: 0 20px 50px var(--color-shadow);
+  border: 1px solid var(--admin-border-strong, var(--color-border-strong));
+  background:
+    linear-gradient(180deg, var(--admin-surface-strong, rgba(17, 41, 38, 0.94)), var(--admin-surface, rgba(10, 24, 22, 0.92))),
+    radial-gradient(circle at 0 0, var(--admin-accent-soft, rgba(82, 214, 154, 0.12)), transparent 34%);
+  box-shadow: var(--admin-shadow, 0 20px 50px var(--color-shadow));
+
+  .is-dark & {
+    background:
+      linear-gradient(135deg, rgba(13, 26, 43, 0.94), rgba(23, 21, 56, 0.9)),
+      radial-gradient(circle at 6% 0, rgba(94, 234, 212, 0.18), transparent 32%),
+      radial-gradient(circle at 96% 18%, rgba(56, 189, 248, 0.16), transparent 30%),
+      radial-gradient(circle at 70% 100%, rgba(192, 132, 252, 0.14), transparent 34%);
+    border-color: rgba(94, 234, 212, 0.26);
+    box-shadow: 0 28px 80px rgba(1, 8, 24, 0.48);
+  }
 
   .footer-glow {
     height: 2px;
     background: linear-gradient(90deg, transparent 0%, var(--color-green) 30%, var(--color-accent) 60%, transparent 100%);
     opacity: 0.6;
+  }
+
+  .is-dark & .footer-glow {
+    background: linear-gradient(90deg, transparent 0%, #5eead4 24%, #38bdf8 52%, #c084fc 78%, transparent 100%);
+    opacity: 0.9;
   }
 
   .footer-inner {
@@ -203,21 +220,22 @@ const FooterStyled = styled.footer`
     width: 34px;
     height: 34px;
     border-radius: 10px;
-    background: var(--gradient-accent);
+    background: linear-gradient(135deg, var(--admin-accent, var(--color-green)), var(--admin-blue, var(--color-accent)), var(--admin-purple, var(--color-accent)));
     color: #fff;
     flex-shrink: 0;
+    box-shadow: 0 14px 28px color-mix(in srgb, var(--admin-accent, #52d69a) 20%, transparent);
   }
 
   .brand-logo strong {
     font-size: 1.05rem;
     font-weight: 800;
     font-family: var(--font-heading);
-    color: var(--primary-color);
+    color: var(--admin-text, var(--primary-color));
     letter-spacing: -0.01em;
   }
 
   .brand-tagline {
-    color: var(--primary-color2);
+    color: var(--admin-muted, var(--primary-color2));
     font-size: 0.815rem;
     line-height: 1.7;
     max-width: 28ch;
@@ -237,16 +255,16 @@ const FooterStyled = styled.footer`
     height: 36px;
     border-radius: 10px;
     background: rgba(255, 255, 255, 0.05);
-    border: 1px solid var(--color-border);
-    color: var(--primary-color2);
+    border: 1px solid var(--admin-border, var(--color-border));
+    color: var(--admin-muted, var(--primary-color2));
     transition: background 0.2s ease, color 0.2s ease, transform 0.18s ease, border-color 0.2s ease;
     text-decoration: none;
   }
 
   .social-link:hover {
-    background: rgba(82, 214, 154, 0.14);
-    border-color: var(--color-green);
-    color: var(--color-green);
+    background: var(--admin-accent-soft, rgba(82, 214, 154, 0.14));
+    border-color: var(--admin-accent, var(--color-green));
+    color: var(--admin-accent, var(--color-green));
     transform: translateY(-2px);
   }
 
@@ -261,7 +279,7 @@ const FooterStyled = styled.footer`
     font-weight: 900;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--color-green);
+    color: var(--admin-accent, var(--color-green));
     font-family: var(--font-heading);
     margin-bottom: 0.4rem;
   }
@@ -273,7 +291,7 @@ const FooterStyled = styled.footer`
     padding: 0;
     text-align: left;
     font-size: 0.845rem;
-    color: var(--primary-color2);
+    color: var(--admin-muted, var(--primary-color2));
     cursor: pointer;
     font-family: var(--font-body);
     transition: color 0.18s ease, transform 0.15s ease;
@@ -288,12 +306,12 @@ const FooterStyled = styled.footer`
     bottom: -1px;
     width: 0;
     height: 1px;
-    background: var(--color-green);
+    background: var(--admin-accent, var(--color-green));
     transition: width 0.22s ease;
   }
 
   .footer-link:hover {
-    color: var(--color-green);
+    color: var(--admin-accent, var(--color-green));
     transform: translateX(3px);
   }
 
@@ -304,7 +322,7 @@ const FooterStyled = styled.footer`
   .footer-link.muted {
     cursor: default;
     pointer-events: none;
-    color: var(--primary-color3);
+    color: var(--admin-soft, var(--primary-color3));
   }
 
   .footer-link.muted::after {
@@ -315,12 +333,12 @@ const FooterStyled = styled.footer`
     display: flex;
     align-items: center;
     gap: 0.6rem;
-    color: var(--primary-color2);
+    color: var(--admin-muted, var(--primary-color2));
     font-size: 0.83rem;
   }
 
   .contact-item svg {
-    color: var(--color-green);
+    color: var(--admin-accent, var(--color-green));
     flex-shrink: 0;
   }
 
@@ -331,7 +349,7 @@ const FooterStyled = styled.footer`
   .newsletter-label {
     font-size: 0.75rem;
     font-weight: 700;
-    color: var(--primary-color3);
+    color: var(--admin-soft, var(--primary-color3));
     text-transform: uppercase;
     letter-spacing: 0.06em;
     margin-bottom: 0.55rem;
@@ -342,13 +360,13 @@ const FooterStyled = styled.footer`
     gap: 0;
     border-radius: 12px;
     overflow: hidden;
-    border: 1px solid var(--color-border-strong);
-    background: var(--color-input-bg);
+    border: 1px solid var(--admin-border-strong, var(--color-border-strong));
+    background: color-mix(in srgb, var(--admin-surface-strong, var(--color-input-bg)) 78%, transparent);
     transition: border-color 0.2s ease;
   }
 
   .newsletter-form:focus-within {
-    border-color: var(--color-green);
+    border-color: var(--admin-accent, var(--color-green));
   }
 
   .newsletter-form input {
@@ -357,13 +375,13 @@ const FooterStyled = styled.footer`
     background: none;
     border: none;
     outline: none;
-    color: var(--primary-color);
+    color: var(--admin-text, var(--primary-color));
     font-size: 0.81rem;
     min-width: 0;
   }
 
   .newsletter-form input::placeholder {
-    color: var(--primary-color3);
+    color: var(--admin-soft, var(--primary-color3));
   }
 
   .newsletter-form button {
@@ -371,7 +389,7 @@ const FooterStyled = styled.footer`
     align-items: center;
     justify-content: center;
     padding: 0 0.9rem;
-    background: var(--gradient-accent);
+    background: linear-gradient(135deg, var(--admin-accent, var(--color-green)), var(--admin-blue, var(--color-accent)));
     border: none;
     color: #fff;
     cursor: pointer;
@@ -390,19 +408,19 @@ const FooterStyled = styled.footer`
     flex-wrap: wrap;
     gap: 0.75rem;
     padding: 1rem 2.25rem 1.35rem;
-    border-top: 1px solid var(--color-border);
+    border-top: 1px solid var(--admin-border, var(--color-border));
     font-size: 0.78rem;
-    color: var(--primary-color3);
+    color: var(--admin-soft, var(--primary-color3));
   }
 
   .copyright strong {
-    color: var(--color-green);
+    color: var(--admin-accent, var(--color-green));
   }
 
   .user-badge {
-    background: rgba(82, 214, 154, 0.1);
-    border: 1px solid rgba(82, 214, 154, 0.22);
-    color: var(--color-green);
+    background: var(--admin-accent-soft, rgba(82, 214, 154, 0.1));
+    border: 1px solid color-mix(in srgb, var(--admin-accent, #52d69a) 28%, transparent);
+    color: var(--admin-accent, var(--color-green));
     padding: 3px 10px;
     border-radius: 999px;
     font-size: 0.74rem;
@@ -419,13 +437,13 @@ const FooterStyled = styled.footer`
   }
 
   .legal-links a {
-    color: var(--primary-color3);
+    color: var(--admin-soft, var(--primary-color3));
     text-decoration: none;
     transition: color 0.18s ease;
   }
 
   .legal-links a:hover {
-    color: var(--color-green);
+    color: var(--admin-accent, var(--color-green));
   }
 
   .dot {

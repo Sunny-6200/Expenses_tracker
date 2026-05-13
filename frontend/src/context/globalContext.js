@@ -106,8 +106,11 @@ export const GlobalProvider = ({ children }) => {
     const totalBalance = () => totalIncome() - totalExpenses()
 
     const transactionHistory = () => {
-        return [...incomes, ...expenses]
-            .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+        const typedIncomes = incomes.map((item) => ({ ...item, type: 'income' }))
+        const typedExpenses = expenses.map((item) => ({ ...item, type: 'expense' }))
+
+        return [...typedIncomes, ...typedExpenses]
+            .sort((a, b) => new Date(b.createdAt || b.date) - new Date(a.createdAt || a.date))
             .slice(0, 3)
     }
 

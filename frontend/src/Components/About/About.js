@@ -5,7 +5,7 @@ import { InnerLayout } from '../../styles/Layouts'
 function About({ currentUser }) {
     const stats = [
         { num: '24/7', label: 'Monitoring' },
-        { num: '100%', label: 'Admin Control' },
+        { num: '100%', label: 'Goal Focus' },
         { num: 'Live', label: 'Insights' },
         { num: 'Secure', label: 'Access' },
     ]
@@ -14,8 +14,8 @@ function About({ currentUser }) {
         {
             icon: 'AD',
             bg: '#EEEDFE',
-            title: 'Admin Workspace',
-            text: 'A focused dashboard for managing Pocket Buddy users, platform activity, and operational visibility.',
+            title: 'Smart Workspace',
+            text: 'A focused space to manage your budget, spending patterns, and personal finance visibility.',
         },
         {
             icon: 'OP',
@@ -33,7 +33,7 @@ function About({ currentUser }) {
 
     const features = [
         { icon: 'US', name: 'User Management', desc: 'Review account information and keep user records easy to understand.', bg: '#EAF3DE' },
-        { icon: 'AN', name: 'Admin Analytics', desc: 'Track growth, activity, and important dashboard signals clearly.', bg: '#E6F1FB' },
+        { icon: 'AN', name: 'Finance Analytics', desc: 'Track growth, activity, and important dashboard signals clearly.', bg: '#E6F1FB' },
         { icon: 'AC', name: 'Access Control', desc: 'Support safer administration with role-aware access and session context.', bg: '#FAEEDA' },
         { icon: 'RP', name: 'Reports Review', desc: 'Use summaries to understand platform usage and transaction patterns.', bg: '#EEEDFE' },
         { icon: 'DB', name: 'Clean Dashboard', desc: 'Scan essential admin metrics in a calm and organized interface.', bg: '#E1F5EE' },
@@ -43,7 +43,7 @@ function About({ currentUser }) {
     ]
 
     const team = [
-        { initials: 'PB', name: 'Pocket Buddy', role: 'Platform Admin', tag: 'Dashboard', tagBg: '#EEEDFE', tagColor: '#3C3489', avaBg: '#EEEDFE', avaColor: '#534AB7' },
+        { initials: 'PB', name: 'Pocket Buddy', role: 'Finance Companion', tag: 'Dashboard', tagBg: '#EEEDFE', tagColor: '#3C3489', avaBg: '#EEEDFE', avaColor: '#534AB7' },
         { initials: 'UX', name: 'Experience Layer', role: 'Interface System', tag: 'Design', tagBg: '#E1F5EE', tagColor: '#085041', avaBg: '#E1F5EE', avaColor: '#0F6E56' },
         { initials: 'API', name: 'Backend Services', role: 'Data Operations', tag: 'Backend', tagBg: '#FAEEDA', tagColor: '#633806', avaBg: '#FAEEDA', avaColor: '#854F0B' },
         { initials: 'SEC', name: 'Security Flow', role: 'Access Safety', tag: 'Security', tagBg: '#FAECE7', tagColor: '#712B13', avaBg: '#FAECE7', avaColor: '#993C1D' },
@@ -53,11 +53,11 @@ function About({ currentUser }) {
         <AboutStyled>
             <InnerLayout>
                 <section className="hero-section">
-                    <span className="badge">Admin Dashboard</span>
-                    <h1>Admin Oversight<br />Made Simple</h1>
+                    <span className="badge">About Me</span>
+                    <h1>Money Management<br />Made Simple</h1>
                     <p className="hero-desc">
-                        The Pocket Buddy Admin Panel gives administrators a clear workspace to monitor users,
-                        review platform activity, understand analytics, and keep daily operations organized.
+                        Pocket Buddy gives you a clear workspace to track expenses, review reports,
+                        understand spending patterns, and keep daily finances organized.
                     </p>
 
                     <div className="stats-row">
@@ -81,9 +81,9 @@ function About({ currentUser }) {
                 </section>
 
                 <section className="features-section">
-                    <span className="sec-label">Admin Features</span>
-                    <h2 className="section-title">What Admins Can Manage</h2>
-                    <p className="section-sub">Everything needed to keep the platform clear, organized, and easy to supervise.</p>
+                    <span className="sec-label">Core Features</span>
+                    <h2 className="section-title">What You Can Manage</h2>
+                    <p className="section-sub">Everything needed to keep your finances clear, organized, and easy to review.</p>
 
                     <div className="features-grid">
                         {features.map((f) => (
@@ -97,9 +97,9 @@ function About({ currentUser }) {
                 </section>
 
                 <section className="team-section">
-                    <span className="sec-label">Admin System</span>
-                    <h2 className="section-title">Built for Platform Management</h2>
-                    <p className="section-sub">A coordinated set of admin tools for visibility, decisions, and secure control.</p>
+                    <span className="sec-label">System Overview</span>
+                    <h2 className="section-title">Built for Personal Finance Management</h2>
+                    <p className="section-sub">A coordinated set of tools for visibility, decisions, and secure money control.</p>
 
                     <div className="team-grid">
                         {team.map((m) => (
@@ -118,9 +118,9 @@ function About({ currentUser }) {
                 <section className="cta-section">
                     <p>
                         {currentUser?.name ? `${currentUser.name}, ` : ''}
-                        use the admin dashboard to keep Pocket Buddy organized, secure, and easy to operate.
+                        use Pocket Buddy to keep your finances organized, secure, and easy to manage.
                     </p>
-                    <button className="cta-btn" type="button">Open Admin Dashboard</button>
+                    <button className="cta-btn" type="button">Open My Dashboard</button>
                 </section>
             </InnerLayout>
         </AboutStyled>

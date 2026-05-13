@@ -71,10 +71,13 @@ function Dashboard({ pageTitle = 'Dashboard', onNavigate }) {
         })
     }, [allTransactions, range, category])
 
+    const recentTransactions = useMemo(() => allTransactions.slice(0, 6), [allTransactions])
+    const allIncomes = allTransactions.filter((item) => item.type === 'income')
+    const allExpenses = allTransactions.filter((item) => item.type === 'expense')
     const filteredIncomes = filteredTransactions.filter((item) => item.type === 'income')
     const filteredExpenses = filteredTransactions.filter((item) => item.type === 'expense')
-    const totalIncome = sumAmount(filteredIncomes)
-    const totalExpenses = sumAmount(filteredExpenses)
+    const totalIncome = sumAmount(allIncomes)
+    const totalExpenses = sumAmount(allExpenses)
     const totalBalance = totalIncome - totalExpenses
     const spendingRatio = totalIncome > 0 ? Math.min((totalExpenses / totalIncome) * 100, 100) : 0
     const savingsRatio = totalIncome > 0 ? Math.max(((totalIncome - totalExpenses) / totalIncome) * 100, 0) : 0
@@ -246,7 +249,7 @@ function Dashboard({ pageTitle = 'Dashboard', onNavigate }) {
                     </div>
 
                     <div className="transaction-list">
-                        {filteredTransactions.slice(0, 6).map((item) => (
+                        {recentTransactions.map((item) => (
                             <article className={`transaction-item ${item.type}`} key={item._id}>
                                 <div>
                                     <strong>{item.title}</strong>
@@ -256,8 +259,8 @@ function Dashboard({ pageTitle = 'Dashboard', onNavigate }) {
                             </article>
                         ))}
 
-                        {!filteredTransactions.length ? (
-                            <p className="empty-state">No transactions match the current filters.</p>
+                        {!recentTransactions.length ? (
+                            <p className="empty-state">No recent transactions yet.</p>
                         ) : null}
                     </div>
                 </motion.section>
